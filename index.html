@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ahmed Tarek Gad</title>
-<meta name="claude:search" content="Personal portfolio website of a computer engineering student focused on AI and data science. An illustrated Nile Delta scene links to seven projects, followed by project details, skills, training, education and contact links. Also known as a personal site, resume site or online CV.">
+<meta name="claude:search" content="Personal portfolio website of a computer engineering student focused on AI and data science. A moving illustrated Nile Delta scene links to seven projects, followed by hands-on demos (a drowsiness detector, a CCTV search and an assistant chat), project details, skills, training, education and contact links. Also known as a personal site, resume site or online CV.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ahmed Tarek Gad, computer engineering student at E-JUST working on computer vision, machine learning and sensing systems.">
 <meta property="og:title" content="Ahmed Tarek Gad, computer engineering and AI">
@@ -37,11 +37,12 @@ header .wrap{display:flex;align-items:center;gap:8px 28px;min-height:60px}
 header a{color:#fff;text-decoration:none;font-size:16px;padding:10px 0;flex:none}
 header a:hover{text-decoration:underline}
 header b{font-weight:600;margin-right:auto}
+header{isolation:isolate}#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 0}nav a[aria-current]{box-shadow:inset 0 -2px var(--sun)}
 nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
 @media(max-width:700px){header .wrap{flex-wrap:wrap;padding-top:6px;gap:0 20px}nav{width:100%}}
 </style>
 <header><div class="wrap"><b><a href="#top">Ahmed Tarek Gad</a></b>
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div><div id="bar"></div></header>
 
 <style>
 .hero{padding:0;background:linear-gradient(#0b4a58 0%,#17788a 48%,#6db9b4 78%,#f7d58e 100%);color:#fff;overflow:clip}
@@ -52,6 +53,9 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;background:var(--sun);color:#0c2a33;font-weight:600;text-decoration:none}
 .btn:hover{background:#ffd060}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.btn.alt:hover{background:#ffffff26}
+.hero{transition:background-color 1s}#night{opacity:0;transition:opacity 1s;pointer-events:none}.dark #night{opacity:1}#stars{opacity:0;transition:opacity 1s}.dark #stars{opacity:1}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#041a2b,#0b3350 60%,#2a5570);opacity:0;transition:opacity 1s}.dark.hero::before{opacity:1}.hero{position:relative}.scene{position:relative}
+#sun,#pond{cursor:pointer}#sun{touch-action:none}.lit{fill:#23566f;transition:fill .8s}.dark .lit{fill:#ffd977}.disc{transition:fill .8s}.dark .disc{fill:#eef3f2}.dark #crater{opacity:1}#crater{opacity:0;transition:opacity .8s}
+.hint{position:absolute;right:max(16px,4vw);bottom:14px;margin:0!important;font-size:15px!important;background:#0c2a33d9;color:#fff;padding:6px 12px;border-radius:4px;pointer-events:none}
 .scene{overflow-x:auto;scrollbar-width:thin;margin-top:-130px}
 .scene svg{display:block;width:100%;min-width:1120px;height:auto}
 .scene text{font:600 17px 'Schibsted Grotesk',system-ui,sans-serif;fill:#0c2a33;text-anchor:middle}
@@ -69,8 +73,10 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <defs>
 <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
 <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0cf"/><stop offset="1" stop-color="#1d7f90"/></linearGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04182b" stop-opacity="0"/><stop offset=".45" stop-color="#04182b" stop-opacity=".3"/><stop offset="1" stop-color="#04182b" stop-opacity=".55"/></linearGradient>
 </defs>
-<g id="sun"><circle cx="1180" cy="110" r="78" fill="#ffd977" opacity=".35"/><circle cx="1180" cy="110" r="50" fill="#ffb81c"/></g>
+<g id="stars" fill="#fff"></g>
+<g id="sun" role="button" tabindex="0" aria-label="Switch between day and night"><circle cx="1180" cy="110" r="78" fill="#ffd977" opacity=".35"/><circle class="disc" cx="1180" cy="110" r="50" fill="#ffb81c"/><g id="crater" fill="#c9d6d6"><circle cx="1164" cy="98" r="10"/><circle cx="1196" cy="122" r="13"/><circle cx="1190" cy="86" r="6"/></g></g>
 <!-- far palms and hills -->
 <path d="M0 330Q180 285 380 318T760 312T1130 306T1400 320V600H0Z" fill="#5f9f86"/>
 <g stroke="#3f7f6c" stroke-width="5" fill="none" stroke-linecap="round" id="palms"></g>
@@ -78,8 +84,8 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <path d="M0 372H1400V600H0Z" fill="#357a52"/>
 <g stroke="#2c6a47" stroke-width="3"><path d="M0 392H1400M0 520H1400M0 552H1400M0 584H1400"/></g>
 <!-- satellite and beam -->
-<path d="M812 108L640 352H960Z" fill="url(#beam)"/>
-<g transform="translate(812 82) rotate(-14)"><rect x="-96" y="-17" width="66" height="34" fill="#23566f"/><rect x="30" y="-17" width="66" height="34" fill="#23566f"/><path d="M-74-17V17M-52-17V17M52-17V17M74-17V17M-96 0H-30M30 0H96" stroke="#8fc3d4" stroke-width="2"/><path d="M-30 0H30" stroke="#dfe9e8" stroke-width="5"/><rect x="-20" y="-24" width="40" height="48" rx="3" fill="#f4f7f6"/><rect x="4" y="-24" width="16" height="48" fill="#c4d3d2"/><path d="M-15 26a16 13 0 0 0 30 0z" fill="#ffb81c"/></g>
+<path id="ray" d="M812 108L640 352H960Z" fill="url(#beam)"/>
+<g id="sat"><g transform="translate(812 82) rotate(-14)"><rect x="-96" y="-17" width="66" height="34" fill="#23566f"/><rect x="30" y="-17" width="66" height="34" fill="#23566f"/><path d="M-74-17V17M-52-17V17M52-17V17M74-17V17M-96 0H-30M30 0H96" stroke="#8fc3d4" stroke-width="2"/><path d="M-30 0H30" stroke="#dfe9e8" stroke-width="5"/><rect x="-20" y="-24" width="40" height="48" rx="3" fill="#f4f7f6"/><rect x="4" y="-24" width="16" height="48" fill="#c4d3d2"/><path d="M-15 26a16 13 0 0 0 30 0z" fill="#ffb81c"/></g></g>
 <!-- hospital -->
 <g><path d="M330 378h206l22 14H346z" fill="#2c6a47"/><rect x="338" y="262" width="176" height="118" fill="#f6f8f7"/><path d="M514 262l18 10v108h-18z" fill="#b9cccb"/><rect x="392" y="232" width="68" height="36" fill="#e5eeed"/><path d="M420 238h12v8h8v10h-8v8h-12v-8h-8v-10h8z" fill="#d6453d"/><g fill="#3f8fa1" id="hw"></g><rect x="410" y="338" width="32" height="42" fill="#17586a"/></g>
 <!-- patient with sensor -->
@@ -89,15 +95,17 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <!-- road -->
 <path d="M0 408H1400V470H0Z" fill="#42545a"/><path d="M0 408H1400" stroke="#6b7f85" stroke-width="4"/><path d="M0 440H1400" stroke="#f1e4b8" stroke-width="4" stroke-dasharray="38 30"/>
 <!-- car -->
-<g transform="translate(640 372)"><ellipse cx="112" cy="84" rx="118" ry="8" fill="#2c3a3f"/><path d="M4 74V50q2-12 18-14l28-5 28-29q6-4 14-4h54q12 0 20 8l22 26 24 5q14 4 14 18v19z" fill="#d6453d"/><path d="M4 60H226v14H4z" fill="#a9322c"/><path d="M62 32l22-22q4-4 10-4h20v26z" fill="#cfe9ea"/><path d="M122 6h22q8 0 13 6l17 20h-52z" fill="#cfe9ea"/><circle cx="146" cy="22" r="9" fill="#a86c45"/><path d="M137 20q2-10 10-10 8 1 8 8-9-3-18 2z" fill="#2b1d18"/><rect x="136" y="12" width="20" height="20" fill="none" stroke="#ffb81c" stroke-width="2.5"/><g fill="#1d272b"><circle cx="52" cy="74" r="18"/><circle cx="180" cy="74" r="18"/></g><g fill="#cdd6d6"><circle cx="52" cy="74" r="8"/><circle cx="180" cy="74" r="8"/></g><rect x="218" y="46" width="10" height="8" fill="#ffe39a"/></g>
+<g id="car" transform="translate(640 372)"><g id="body"><ellipse cx="112" cy="84" rx="118" ry="8" fill="#2c3a3f"/><path d="M4 74V50q2-12 18-14l28-5 28-29q6-4 14-4h54q12 0 20 8l22 26 24 5q14 4 14 18v19z" fill="#d6453d"/><path d="M4 60H226v14H4z" fill="#a9322c"/><path d="M62 32l22-22q4-4 10-4h20v26z" fill="#cfe9ea"/><path d="M122 6h22q8 0 13 6l17 20h-52z" fill="#cfe9ea"/><circle cx="146" cy="22" r="9" fill="#a86c45"/><path d="M137 20q2-10 10-10 8 1 8 8-9-3-18 2z" fill="#2b1d18"/><rect x="136" y="12" width="20" height="20" fill="none" stroke="#ffb81c" stroke-width="2.5"/><g fill="#1d272b"><circle cx="52" cy="74" r="18"/><circle cx="180" cy="74" r="18"/></g><g fill="#cdd6d6"><g class="wh"><circle cx="52" cy="74" r="9"/><path d="M52 66v16M44 74h16" stroke="#6b7f85" stroke-width="3"/></g><g class="wh"><circle cx="180" cy="74" r="9"/><path d="M180 66v16M172 74h16" stroke="#6b7f85" stroke-width="3"/></g></g><path d="M228 44l150-16v64l-150-36z" fill="#ffe39a" opacity=".0" id="lamp"/><rect x="218" y="46" width="10" height="8" fill="#ffe39a"/></g></g>
 <!-- cctv -->
 <g><path d="M1022 230h8v180h-8z" fill="#dce6e5"/><path d="M1027 230h3v180h-3z" fill="#9fb3b4"/><path d="M1026 240h-26" stroke="#9fb3b4" stroke-width="6"/><path d="M968 262L870 408h150z" fill="#ffb81c" opacity=".22"/><g transform="rotate(-28 985 246)"><rect x="950" y="232" width="62" height="26" rx="4" fill="#f6f8f7"/><rect x="950" y="247" width="62" height="11" rx="4" fill="#c4d3d2"/><rect x="942" y="236" width="12" height="18" fill="#1d272b"/></g></g>
 <!-- solar -->
 <g><ellipse cx="1206" cy="394" rx="62" ry="8" fill="#2c6a47"/><path d="M1200 316h12v78h-12z" fill="#c4d3d2"/><path d="M1184 390h44v8h-44z" fill="#8fa5a6"/><g id="panel" transform="rotate(6 1206 312)"><rect x="1120" y="282" width="172" height="60" fill="#e6eeed"/><rect x="1125" y="287" width="162" height="50" fill="#1c4f7c"/><path d="M1157 287v50M1190 287v50M1222 287v50M1255 287v50M1125 312h162" stroke="#7fb0d8" stroke-width="2"/><path d="M1125 287h70l-40 50h-30z" fill="#fff" opacity=".14"/></g></g>
 <!-- pond -->
-<g><ellipse cx="250" cy="534" rx="200" ry="42" fill="#28603f"/><ellipse cx="250" cy="530" rx="190" ry="36" fill="url(#water)"/><g fill="#f0893a"><path d="M150 532q18-14 36 0l12-8v16l-12-8q-18 14-36 0z"/><path d="M262 546q16-12 32 0l10-7v14l-10-7q-16 12-32 0z"/></g><path d="M120 516q20 6 40 0M320 520q20 6 40 0" stroke="#d8f2ef" stroke-width="3" fill="none"/><path d="M352 480h8v52h-8z" fill="#8fa5a6"/><path d="M326 440h60l-14 42h-32z" fill="#f6f8f7"/><path d="M362 440h24l-14 42h-12z" fill="#c4d3d2"/><rect x="322" y="432" width="68" height="10" fill="#ffb81c"/><g fill="#7a4d28"><circle cx="340" cy="498" r="3"/><circle cx="332" cy="508" r="3"/><circle cx="344" cy="514" r="3"/></g></g>
+<g id="pond" role="button" tabindex="0" aria-label="Feed the fish"><ellipse cx="250" cy="534" rx="200" ry="42" fill="#28603f"/><ellipse cx="250" cy="530" rx="190" ry="36" fill="url(#water)"/><g fill="#f0893a"><path class="fish" d="M-24 0q18-14 36 0l12-8v16l-12-8q-18 14-36 0z"/><path class="fish" d="M-21 0q16-12 32 0l10-7v14l-10-7q-16 12-32 0z"/><path class="fish" d="M-17 0q13-10 26 0l8-6v12l-8-6q-13 10-26 0z"/></g><path d="M120 516q20 6 40 0M320 520q20 6 40 0" stroke="#d8f2ef" stroke-width="3" fill="none"/><path d="M352 480h8v52h-8z" fill="#8fa5a6"/><path d="M326 440h60l-14 42h-32z" fill="#f6f8f7"/><path d="M362 440h24l-14 42h-12z" fill="#c4d3d2"/><rect x="322" y="432" width="68" height="10" fill="#ffb81c"/><g fill="#7a4d28" id="food"></g></g>
+<rect id="night" width="1400" height="390" y="210" fill="url(#dusk)"/>
 <g id="tags"></g>
 </svg></div>
+<p class="hint">Move the sun, click it for night, or feed the fish</p>
 </section>
 
 <style>
@@ -117,6 +125,7 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <style>
 .face{background:var(--deep);color:#fff;border-radius:6px;overflow:hidden}
 .face svg{display:block;width:100%;height:auto}
+.face{touch-action:manipulation;transition:box-shadow .2s}.face.warn{box-shadow:0 0 0 5px var(--sun)}.face.alert{box-shadow:0 0 0 5px #e5483f}.panel{padding:16px 20px 20px;display:grid;gap:12px}.panel output{font-size:21px;font-weight:600;min-height:32px;display:block}.keys{display:flex;flex-wrap:wrap;gap:10px}.keys button,.chip{font:600 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:0;background:#fff;color:#0c2a33;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.keys button:hover,.keys button.on,.chip:hover,.chip[aria-pressed=true]{background:var(--sun)}.meter{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;font-size:15px}.meter i{display:block;height:12px;background:#ffffff2b;border-radius:2px;overflow:hidden}.meter i b{display:block;height:100%;width:0;background:var(--sun)}.panel label{display:flex;gap:8px;align-items:center;font-size:15px}.panel label input{width:20px;height:20px;accent-color:#ffb81c}
 .face text{font:500 15px 'Schibsted Grotesk',system-ui,sans-serif;fill:#fff}
 </style>
 <div class="two">
@@ -124,31 +133,35 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <p>The hard part is not detecting a closed eye. It is telling a blink from a microsleep, and talking from a yawn. One frame proves nothing, so every decision depends on how long something lasts.</p>
 <ul class="dots"><li>Reads 478 facial landmarks per frame with MediaPipe, then measures eye opening, jaw opening, gaze and head direction.</li><li>Calibrates to each driver at the start, because eyes differ from person to person.</li><li>Tracks PERCLOS, the share of time the eyes are closed, as a longer-term sign of fatigue.</li><li>Runs phone detection and sound in separate threads so the video never freezes.</li><li>Tested with pytest, seven scenario videos and automatic checks on every push. Accuracy on a public driver dataset has not been measured yet.</li></ul>
 <p class="tools"><b>Built with</b> Python, OpenCV, MediaPipe, NumPy, pytest, GitHub Actions, JavaScript</p><div class="links" data-p="driver"></div></div>
-<figure class="face"><svg viewBox="0 0 560 520" role="img" aria-label="Face with tracked points. Eyes closed for 1.2 seconds triggers a drowsiness alert. Mouth wide open for 1 second counts as a yawn, and 3 yawns in 5 minutes count as fatigue.">
+<figure class="face"><svg viewBox="0 0 560 520" role="img" aria-label="Drawn face with tracked points around the eyes and mouth">
 <rect width="560" height="520" fill="#0b4a58"/><path d="M60 520q10-96 130-110h100q120 14 130 110z" fill="#f0a63a"/><path d="M196 350h88v76q-44 34-88 0z" fill="#8a5636"/><path d="M130 210q0-130 110-130t110 130q0 110-50 154-60 46-120 0-50-44-50-154z" fill="#b87a50"/><path d="M240 80q110 0 110 130 0 110-50 154-28 22-60 23 46-60 46-160 0-100-46-147z" fill="#a0673f"/><path d="M126 214q-10-154 114-154t114 154q-14-60-54-86-70 26-130 4-34 24-44 82z" fill="#2b1d18"/>
 <g stroke="#2b1d18" stroke-width="7" stroke-linecap="round" fill="none"><path d="M160 184q22-12 44-2M276 182q22-10 44 2"/></g>
-<g fill="#fff"><path d="M160 214q24-20 48 0-24 16-48 0zM272 214q24-20 48 0-24 16-48 0z"/></g><circle cx="184" cy="213" r="8" fill="#2b1d18"/><circle cx="296" cy="213" r="8" fill="#2b1d18"/>
-<path d="M240 214v50q-12 10 6 12" stroke="#7d4b2c" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="240" cy="318" rx="32" ry="24" fill="#5b1f1c"/><path d="M212 308q28-16 56 0z" fill="#fff"/>
+<g id="eyes"></g>
+<path d="M240 214v50q-12 10 6 12" stroke="#7d4b2c" stroke-width="5" fill="none" stroke-linecap="round"/><g id="mouth"></g>
 <g fill="#ffb81c" id="pts"></g>
-<path d="M326 210H372M278 318H372" stroke="#ffb81c" stroke-width="2"/>
-<g><text x="382" y="196" style="font-weight:700;font-size:19px">Eyes closed</text><text x="382" y="220">1.2 seconds</text><text x="382" y="242">means drowsy</text>
-<text x="382" y="306" style="font-weight:700;font-size:19px">Mouth wide open</text><text x="382" y="330">1 second is a yawn,</text><text x="382" y="352">3 yawns in 5 min</text><text x="382" y="374">mean fatigue</text></g></svg></figure>
-</div></article>
+</svg><div class="panel"><output id="say" aria-live="polite">Attentive</output>
+<div class="meter"><span>Eyes closed</span><i><b id="m1"></b></i><span id="v1">0.0 s</span></div>
+<div class="meter"><span>Mouth open</span><i><b id="m2"></b></i><span id="v2">0.0 s</span></div>
+<div class="keys"><button id="kEye">Hold to close eyes</button><button id="kYawn">Hold to yawn</button><button id="kTalk">Talk</button></div>
+<label for="voice"><input type="checkbox" id="voice">Speak the alerts aloud</label></div></figure>
+</div><p class="soft" style="margin-top:18px">Try it: a quick blink or talking does nothing. Eyes closed for 1.2 seconds, or a mouth wide open for 1 second, does. The third yawn within 5 minutes counts as fatigue. This is a small simulation of the timing rules, not the real camera system.</p></article>
 
 <article class="proj" id="geosentry">
 <h3>GeoSentry</h3><p class="soft">PBL team project, 2026</p>
 <style>
 .shots{display:grid;grid-template-columns:minmax(0,2.95fr) minmax(0,1fr);gap:16px;margin-top:26px;align-items:start}
+.shots button{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog::backdrop{background:#041a22e6}dialog img{max-height:92vh;width:auto;max-width:96vw;cursor:zoom-out}.ask{background:var(--deep);color:#fff;border-radius:6px;padding:clamp(18px,2.4vw,30px);margin-top:28px}.ask p{max-width:80ch}.ask .keys{margin-top:14px}.ask .soft{color:#b9d3d4;margin-top:14px;font-size:15px}#ans{min-height:92px;margin-top:16px;font-size:19px;line-height:1.5}
 .shots img{border:1px solid var(--line);border-radius:6px;width:100%}.shots figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 @media(max-width:820px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure img{max-width:360px}}
 </style>
-<div class="shots"><figure><img src="geosentry-map.jpg" width="1333" height="612" alt="GeoSentry web map of Kujukuri cluster 12 with buildings coloured by hazard level and a displacement curve for one building"><figcaption>The web map. Each building is coloured by hazard level, with its movement history on the right.</figcaption></figure>
-<figure><img src="radar-sweep-chat.jpg" width="495" height="684" alt="Radar Sweep chat explaining why one building is on the watchlist"><figcaption>Radar Sweep explains a building's rating.</figcaption></figure></div>
+<div class="shots"><figure><button aria-label="Enlarge screenshot"><img src="geosentry-map.jpg" width="1333" height="612" alt="GeoSentry web map of Kujukuri cluster 12 with buildings coloured by hazard level and a displacement curve for one building"></button><figcaption>The web map. Each building is coloured by hazard level, with its movement history on the right.</figcaption></figure>
+<figure><button aria-label="Enlarge screenshot"><img src="radar-sweep-chat.jpg" width="495" height="684" alt="Radar Sweep chat explaining why one building is on the watchlist"></button><figcaption>Radar Sweep explains a building's rating.</figcaption></figure></div>
 <div class="two">
 <div><p>Ground that sinks slowly can damage buildings long before anyone notices. GeoSentry uses satellite radar to follow the movement of 424 buildings in Kujukuri, Japan, in millimetres, and flags the ones that need attention.</p>
 <ul class="dots"><li>Builds a movement history from PS-InSAR radar data that starts in 2015.</li><li>Detects the moment a building's movement changes, using CUSUM change-point detection.</li><li>Gives each building a hazard level and a 12-month forecast.</li></ul></div>
 <div><h4>Radar Sweep, the AI assistant</h4><p>People can ask about any building in English or Egyptian Arabic. The language model never opens the data itself. It asks for one of ten Python tools, which return exact values, so its figures come from project data.</p>
 <ul class="dots"><li>Finds supporting text with BM25 search over project documents, scripts and notebooks.</li><li>Found the right passage in its top five results for all 24 of our own test questions.</li><li>States the satellite data gap between 2021 and 2025 whenever it affects an answer.</li></ul></div></div>
+<div class="ask"><h4>Ask Radar Sweep</h4><div class="keys" id="qs"></div><p id="ans" aria-live="polite"></p><p class="soft">Prepared answers based on the project's results, so this demo works without the live model.</p></div>
 <p class="tools"><b>Built with</b> Python, PS-InSAR, time-series forecasting, Google Gemini API, RAG, BM25, Streamlit</p><div class="links" data-p="geosentry"></div>
 </article>
 
@@ -156,11 +169,14 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 <h3>Smart CCTV Search</h3><p class="soft">Graduation project, in progress since September 2026</p>
 <style>
 .query{background:var(--sun);color:#0c2a33;font-size:clamp(20px,2.6vw,30px);line-height:1.25;font-weight:600;padding:clamp(18px,2.4vw,30px);max-width:none;margin-top:24px;border-radius:6px 6px 0 0}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--tint);border-radius:0 0 6px 6px}
+.query label{display:block}.query>div:not(.keys){display:flex;gap:10px;margin-top:12px}.query input{flex:1;min-height:50px;font:500 18px "Schibsted Grotesk",system-ui,sans-serif;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#0c2a33}.query>div>button:not(.chip){min-height:50px;padding:0 22px;border:0;border-radius:4px;background:#0b4a58;color:#fff;font:600 17px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}.query .keys{margin-top:12px}.query .chip:hover{background:#0c2a33;color:#fff}.cam{background:#22363d;color:#fff;border-radius:0 0 6px 6px;overflow-x:auto}.cam svg{display:block;width:100%;min-width:760px}.cam p{padding:12px 20px 16px;font-weight:600;position:sticky;left:0;max-width:min(100%,calc(100vw - 32px))}.obj{transition:opacity .3s}.obj.no{opacity:.16}.obj .bx{opacity:0}.obj.yes .bx{opacity:1}.cam text{font:600 15px "Schibsted Grotesk",system-ui,sans-serif;fill:#0c2a33}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--tint);border-radius:6px}
 .flow li{padding:20px clamp(14px,1.8vw,26px) 24px;font-size:16px;line-height:1.45;border-left:1px solid var(--line)}.flow li:first-child{border:0}.flow b{display:block;font-size:19px}
 @media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{border:0;border-top:1px solid var(--line);padding-block:14px}}
 </style>
-<p class="query">"Find the person wearing a red jacket who entered at 3 PM"</p>
+<form class="query" id="find"><label for="q">What are you looking for?</label><div><input id="q" value="red jacket" autocomplete="off"><button>Search</button></div><div class="keys" id="ex"></div></form>
+<div class="cam"><svg viewBox="0 0 1200 330" id="cam" role="img" aria-label="Drawn camera view with people and cars"></svg><p id="found" aria-live="polite"></p></div>
+<p class="soft" style="margin:8px 0 22px">A small keyword demo on a drawn scene. The real system is being built to understand full sentences with CLIP.</p>
 <ol class="flow"><li><b>Detect</b>YOLOv8 finds people, vehicles and bags in each frame</li><li><b>Track</b>ByteTrack follows the same person from frame to frame</li><li><b>Describe</b>CLIP turns each appearance into an embedding</li><li><b>Store</b>FAISS keeps the embeddings with time and camera</li><li><b>Search</b>Your sentence is matched and the clips come back</li></ol>
 <div class="two"><p>Finding one moment in CCTV footage usually means watching hours of video. This system is designed to turn the footage into a database you can search by typing what you remember.</p>
 <div><p>The architecture is set and development is under way, with a FastAPI backend and a React dashboard planned around the pipeline.</p><p class="tools"><b>Planned stack</b> Python, OpenCV, YOLOv8, ByteTrack, CLIP, FAISS, FastAPI, React</p><div class="links" data-p="cctv"></div></div></div>
@@ -183,10 +199,11 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 #skills{background:var(--deep);color:#fff}
 #skills dl{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
 #skills div div{border-top:1px solid #ffffff40;padding-block:20px 26px}
+#skills dd button{font:inherit;color:#fff;background:none;border:0;border-bottom:2px solid var(--sun);padding:4px 0 2px;cursor:pointer}#skills dd button:hover,#skills dd button[aria-expanded=true]{background:var(--sun);color:#0c2a33;box-shadow:-4px 0 var(--sun),4px 0 var(--sun)}#skills .used{margin-top:12px;background:#ffffff1a;padding:10px 14px;border-radius:4px}#skills .used a{color:var(--sun);font-weight:600;margin-right:16px;display:inline-block;padding-block:4px}
 #skills dt{font-size:21px;font-weight:600;color:var(--sun)}#skills dd{margin-top:6px;max-width:58ch}
 @media(max-width:820px){#skills dl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="skills"><div class="wrap"><h2>Skills</h2><dl>
+<section id="skills"><div class="wrap"><h2>Skills</h2><p style="margin-top:14px">Choose an underlined skill to see the projects where I used it.</p><dl>
 <div><dt>Programming</dt><dd>Python, C/C++, NumPy, Pandas, Matplotlib, FastAPI, Streamlit, React, pytest, Git and GitHub Actions, Arduino IDE, LTspice</dd></div>
 <div><dt>Machine learning</dt><dd>Scikit-learn, supervised and unsupervised learning, regression, classification, clustering, preprocessing, feature engineering, model evaluation, cross-validation, time-series forecasting</dd></div>
 <div><dt>Deep learning</dt><dd>Neural networks, CNNs, TensorFlow and Keras, model training, regularization, transfer learning</dd></div>
@@ -201,7 +218,7 @@ h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-
 .depi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);margin-top:32px}
 .depi ul{columns:2;column-gap:32px;background:var(--tint);padding:clamp(18px,2.4vw,30px);border-radius:6px}.depi li{break-inside:avoid;padding-block:5px;line-height:1.4}
 .depi p{margin-top:12px}
-.log{margin-top:clamp(36px,5vw,60px)}.log li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);gap:4px 28px;border-top:1px solid var(--line);padding-block:16px}.log b{font-weight:600}
+.log{margin-top:clamp(36px,5vw,60px)}.flash{animation:fl 1.6s}@keyframes fl{0%,60%{background:#ffb81c40}}.log li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);gap:4px 28px;border-top:1px solid var(--line);padding-block:16px}.log b{font-weight:600}
 h3.sub{margin-top:clamp(40px,5vw,64px)}h3.sub+.log{margin-top:18px}
 @media(max-width:820px){.depi{grid-template-columns:minmax(0,1fr)}.log li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.depi ul{columns:1}}
@@ -234,6 +251,7 @@ footer{background:var(--deep);color:#fff;padding-block:22px;font-size:15px}
 <section id="contact"><div class="wrap con"><div><h2>Get in touch</h2><p>I'm interested in internships and projects in AI, data science and computer vision.</p></div>
 <dl><dt>Email</dt><dd><a href="mailto:ahmed.120240127@ejust.edu.eg">ahmed.120240127@ejust.edu.eg</a></dd><dt>Phone</dt><dd><a href="tel:+201069860502">+20 106 986 0502</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ahmed-gad5">linkedin.com/in/ahmed-gad5</a></dd><dt>GitHub</dt><dd><a href="https://github.com/ahmedtarek55-dot">github.com/ahmedtarek55-dot</a></dd><dt>Location</dt><dd>Menoufia, Egypt</dd></dl></div></section>
 <footer><div class="wrap">Ahmed Tarek Gad, 2026</div></footer>
+<dialog id="zoom"><img alt=""></dialog>
 
 <script>
 {
@@ -258,15 +276,126 @@ document.querySelectorAll('[data-log]').forEach(e=>e.innerHTML=logs[e.dataset.lo
 
 // scene details
 $('#palms').innerHTML=[60,130,236,1090,1330,1372].map((x,i)=>{const y=322-i%3*6;return `<path d="M${x} ${y}q4-26 0-46m0 0q-16-10-26 4m26-4q16-10 26 4m-26-4q-8-16-22-14m22 14q8-16 22-14"/>`}).join('');
-$('#hw').innerHTML=[350,384,418,452,486].map(x=>`<rect x="${x}" y="280" width="18" height="18"/>`+(x==418?'':`<rect x="${x}" y="310" width="18" height="18"/>`)).join('');
-$('#houses').innerHTML=[[668,58,54,'#e8b98a'],[738,74,82,'#f1d3a4'],[826,60,60,'#d98f6b'],[898,56,72,'#efc79a']].map(([x,w,h,c],i)=>{const y=384-h;return `<path d="M${x-6} 384h${w+34}l-14 10h${-w-20}z" fill="#2c6a47"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x+w} ${y}l12 8v${h-8}h-12z" fill="#00000030"/><path d="M${x+w} ${y}l12 8v${h-8}h-12z" fill="${c}" opacity=".6"/><rect x="${x-3}" y="${y-6}" width="${w+6}" height="7" fill="#fff" opacity=".8"/><rect x="${x+9}" y="${y+14}" width="12" height="14" fill="#23566f"/><rect x="${x+w-23}" y="${y+14}" width="12" height="14" fill="#23566f"/><rect x="${x+w/2-7}" y="362" width="14" height="22" fill="#6b4630"/><circle cx="${x+w/2}" cy="${y-16}" r="6" fill="${i==1?'#d6453d':'#ffb81c'}" stroke="#fff" stroke-width="2"/>`}).join('');
-$('#tags').innerHTML=[['aqua','Fish feeder',200,470],['hospital','Hospital system',426,214],['asthma','Asthma detection',588,262],['geosentry','Building subsidence',812,158],['driver','Driver monitor',752,492],['cctv','CCTV search',1010,204],['solar','Solar tracking',1206,432]].map(([id,t,x,y])=>{const w=t.length*9.4+26;return `<a href="#${id}" class="tag"><rect x="${x-w/2}" y="${y-19}" width="${w}" height="34" rx="4"/><text x="${x}" y="${y+4}">${t}</text></a>`}).join('');
-$('#pts').innerHTML=[[160,214],[172,205],[184,203],[196,205],[208,214],[196,221],[172,221],[272,214],[284,205],[296,203],[308,205],[320,214],[308,221],[284,221],[208,318],[222,300],[240,294],[258,300],[272,318],[258,336],[240,342],[222,336],[240,264],[130,210],[136,262],[152,320],[182,366],[240,386],[298,366],[328,320],[344,262],[350,210]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4"/>`).join('');
-
-// the panel follows the sun, and the sun follows the pointer
-const art=$('#art'),box=$('#scene');
+$('#hw').innerHTML=[350,384,418,452,486].map(x=>`<rect x="${x}" y="280" width="18" height="18" class="lit"/>`+(x==418?'':`<rect x="${x}" y="310" width="18" height="18" class="lit"/>`)).join('');
+$('#houses').innerHTML=[[668,58,54,'#e8b98a'],[738,74,82,'#f1d3a4'],[826,60,60,'#d98f6b'],[898,56,72,'#efc79a']].map(([x,w,h,c],i)=>{const y=384-h;return `<path d="M${x-6} 384h${w+34}l-14 10h${-w-20}z" fill="#2c6a47"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x+w} ${y}l12 8v${h-8}h-12z" fill="#00000030"/><path d="M${x+w} ${y}l12 8v${h-8}h-12z" fill="${c}" opacity=".6"/><rect x="${x-3}" y="${y-6}" width="${w+6}" height="7" fill="#fff" opacity=".8"/><rect x="${x+9}" y="${y+14}" width="12" height="14" class="lit"/><rect x="${x+w-23}" y="${y+14}" width="12" height="14" class="lit"/><rect x="${x+w/2-7}" y="362" width="14" height="22" fill="#6b4630"/><circle class="dot" cx="${x+w/2}" cy="${y-16}" r="6" fill="${i==1?'#d6453d':'#ffb81c'}" stroke="#fff" stroke-width="2"/>`}).join('');
+$('#tags').innerHTML=[['aqua','Fish feeder',200,470],['hospital','Hospital system',426,214],['asthma','Asthma detection',588,262],['geosentry','Building subsidence',812,158],['driver','Driver monitor',752,500],['cctv','CCTV search',1010,204],['solar','Solar tracking',1206,248]].map(([id,t,x,y])=>{const w=t.length*9.4+26;return `<a href="#${id}" class="tag" data-t="${id}"><rect x="${x-w/2}" y="${y-19}" width="${w}" height="34" rx="4"/><text x="${x}" y="${y+4}">${t}</text></a>`}).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('.hero'),art=$('#art'),box=$('#scene'),all=q=>[...document.querySelectorAll(q)];
+const press=(e,f)=>{e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();f(k)}})};
 box.scrollLeft=(box.scrollWidth-box.clientWidth)*.55;
-$('.hero').addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const r=art.getBoundingClientRect(),x=Math.max(960,Math.min(1340,(e.clientX-r.left)/r.width*1400)),y=96+((x-1180)/240)**2*50;$('#sun').setAttribute('transform',`translate(${x-1180} ${y-110})`);$('#panel').setAttribute('transform',`rotate(${Math.atan2(x-1206,312-y)*57.3*.6} 1206 312)`)});
+$('#stars').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${i*197%1400}" cy="${i*71%270}" r="${1+i%3*.6}"/>`).join('');
+
+// SUN: the panel follows it; click for night
+const aim=cx=>{const r=art.getBoundingClientRect(),x=Math.max(960,Math.min(1340,(cx-r.left)/r.width*1400)),y=96+((x-1180)/240)**2*50;$('#sun').setAttribute('transform',`translate(${x-1180} ${y-110})`);$('#panel').setAttribute('transform',`rotate(${Math.atan2(x-1206,312-y)*57.3*.6} 1206 312)`)};
+hero.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')aim(e.clientX)});
+$('#sun').addEventListener('pointermove',e=>{if(e.pointerType!='mouse')aim(e.clientX)});
+$('#sun').addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')$('#sun').setPointerCapture(e.pointerId)});
+press($('#sun'),()=>{hero.classList.toggle('dark');$('#lamp').setAttribute('opacity',hero.classList.contains('dark')?.5:0)});
+
+// MOVING SCENE: car, satellite, fish
+const fish=all('.fish'),spots=[[168,532],[278,546],[330,526]],food=[];
+let near=0,hold=false;
+const tag=t=>$(`[data-t=${t}]`);
+tag('driver').addEventListener('pointerenter',()=>hold=true);tag('driver').addEventListener('pointerleave',()=>hold=false);
+tag('driver').addEventListener('focus',()=>hold=true);tag('driver').addEventListener('blur',()=>hold=false);
+press($('#pond'),()=>{near=1;for(let i=0;i<9;i++)food.push({x:356+Math.random()*16-60*Math.random(),y:482-i*9,v:.9+Math.random()*.5})});
+let ct=9,last=0;
+const paint=(t,dt)=>{
+  if(!hold)ct+=dt;
+  const L=30,u=ct%L/L,right=u<.5,k=right?u*2:2-u*2,e=k*k*(3-2*k),x=500+e*560;
+  const flip=Math.max(-1,Math.min(1,Math.cos(u*2*Math.PI)*0+(right?1:-1)));
+  $('#car').setAttribute('transform',`translate(${x} ${372+Math.sin(ct*9)*.8})`);
+  $('#body').setAttribute('transform',flip>0?'':'translate(230 0) scale(-1 1)');
+  all('.wh').forEach((w,i)=>w.setAttribute('transform',`rotate(${e*560/18*57.3} ${i?180:52} 74)`));
+  tag('driver').setAttribute('transform',`translate(${x-640} 0)`);
+  const d=Math.sin(t*.45)*46,b=Math.sin(t*.9)*70;
+  $('#sat').setAttribute('transform',`translate(${d} ${Math.cos(t*.6)*5})`);
+  $('#ray').setAttribute('d',`M${812+d} 108L${700+b+d*.4} 384H${900+b+d*.4}Z`);tag('geosentry').setAttribute('transform',`translate(${d} 0)`);
+  all('.dot').forEach(c=>{const g=Math.abs(c.getAttribute('cx')-(800+b+d*.4))<100;c.setAttribute('r',g?9+Math.sin(t*8)*1.5:6)});
+  near=Math.max(0,near-dt*.22);
+  fish.forEach((f,i)=>{const s=t*(.5+i*.13)+i*2,[px,py]=spots[i],n=Math.min(1,near*2),fx=px+Math.sin(s)*46,fy=py+Math.cos(s*1.7)*5,gx=fx+(330-i*26-fx)*n,gy=fy+(528+i*7-fy)*n;f.setAttribute('transform',`translate(${gx} ${gy}) scale(${n>.3?-1:Math.cos(s)>0?-1:1} 1)`)});
+  for(const p of food)p.y+=p.v*dt*60*(p.y>518?.12:1);
+  while(food.length&&food[0].y>531)food.shift();
+  $('#food').innerHTML=food.filter(p=>p.y>482).map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.4"/>`).join('');
+};
+let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
+paint(1,0);
+const loop=ms=>{const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(seen&&!document.hidden)paint(t,dt);requestAnimationFrame(loop)};
+if(!calm)requestAnimationFrame(loop);else press($('#pond'),()=>{for(let i=0;i<60;i++)paint(1,.05)});
+
+// PROGRESS BAR AND CURRENT SECTION
+const navs=all('nav a'),secs=navs.map(a=>$(a.hash));
+const prog=()=>{const h=document.documentElement;$('#bar').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;let c=-1;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.4)c=i});navs.forEach((a,i)=>i==c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',prog,{passive:true});prog();
+
+// DRIVER MONITOR DEMO: same timing rules as the project
+const F={eye:false,yawn:false,talk:0,lid:0,jaw:0,te:0,tm:0,yawns:[],counted:false,msg:'Attentive'};
+const drawFace=()=>{
+  const o=1-F.lid,j=F.jaw;
+  $('#eyes').innerHTML=[184,296].map(x=>`<path d="M${x-24} 214q24 ${-20*o+6*F.lid} 48 0-24 ${16*o+6*F.lid}-48 0z" fill="#fff"/>`+(o>.25?`<ellipse cx="${x}" cy="213" rx="8" ry="${8*o}" fill="#2b1d18"/>`:'')+`<path d="M${x-24} 214q24 ${-20*o+10*F.lid} 48 0" fill="none" stroke="#2b1d18" stroke-width="4"/>`).join('');
+  const r=3+j*30;$('#mouth').innerHTML=`<ellipse cx="240" cy="318" rx="${34-j*6}" ry="${r}" fill="#5b1f1c" stroke="#9c4f43" stroke-width="4"/>`+(j>.4?`<path d="M218 ${318-r*.55}q22-9 44 0l-3 7h-38z" fill="#fff"/>`:'');
+  const pts=[];for(const x of[184,296])for(const[a,b]of[[-24,0],[-12,-9],[0,-11],[12,-9],[24,0],[12,8],[-12,8]])pts.push([x+a,214+(b?b*o+4*F.lid:0)]);
+  for(let i=0;i<10;i++)pts.push([240+Math.cos(i*.628)*(36-j*6),318+Math.sin(i*.628)*(r+3)]);
+  pts.push([240,264],[130,210],[136,262],[152,320],[182,366],[240,386+j*6],[298,366],[328,320],[344,262],[350,210]);
+  $('#pts').innerHTML=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4"/>`).join('');
+};
+const speak=m=>{if(!$('#voice').checked)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='en-US';speechSynthesis.speak(u)}catch(_){}};
+const tick=(t,dt)=>{
+  const talking=t<F.talk,want=F.yawn?1:talking?(Math.sin(t*16)>0?.55:.08):.04;
+  F.lid+=((F.eye?1:0)-F.lid)*Math.min(1,dt*18);F.jaw+=(want-F.jaw)*Math.min(1,dt*(talking?22:12));
+  F.te=F.lid>.7?F.te+dt:0;F.tm=F.jaw>.45?F.tm+dt:0;
+  if(F.tm>=1&&!F.counted){F.counted=true;F.yawns.push(t)}if(!F.tm)F.counted=false;
+  F.yawns=F.yawns.filter(y=>t-y<300);
+  const n=F.yawns.length,recent=n&&t-F.yawns[n-1]<3;
+  let m='Attentive',c='';
+  if(F.te>=1.2){m='Eyes closed! Wake up.';c='alert'}else if(n>=3){m=`Fatigue: ${n} yawns. Take a break.`;c='warn'}else if(recent){m=`Yawn detected (${n} of 3)`;c='warn'}else if(talking)m='Talking, no alert';else if(F.te>.05)m='Is it a blink?';
+  if(m!=F.msg){F.msg=m;$('#say').textContent=m;$('.face').className='face '+c;if(c)speak(m)}
+  $('#m1').style.width=Math.min(100,F.te/1.2*100)+'%';$('#m2').style.width=Math.min(100,F.tm*100)+'%';$('#v1').textContent=F.te.toFixed(1)+' s';$('#v2').textContent=F.tm.toFixed(1)+' s';
+  drawFace();
+};
+drawFace();
+let run=false,ft=0;
+const fl=ms=>{const t=ms/1000,dt=Math.min(.05,t-ft);ft=t;tick(t,dt);if(run)requestAnimationFrame(fl)};
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;ft=performance.now()/1000;requestAnimationFrame(fl)}else if(!v)run=false}).observe($('.face'));
+for(const[id,k]of[['kEye','eye'],['kYawn','yawn']]){const b=$('#'+id),set=v=>{F[k]=v;b.classList.toggle('on',v)};
+  b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);set(true)});for(const x of['pointerup','pointercancel','blur'])b.addEventListener(x,()=>set(false));
+  b.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();set(true)}});b.addEventListener('keyup',()=>set(false));b.addEventListener('contextmenu',e=>e.preventDefault())}
+$('#kTalk').addEventListener('click',()=>F.talk=performance.now()/1000+3);
+
+// RADAR SWEEP DEMO
+const QA=[['How many buildings do you watch?','424 buildings in Kujukuri, Japan, in three clusters: 152 in cluster 7, 186 in cluster 12 and 86 in cluster 14.'],
+['Why is KJ12_00032 on the watchlist?','Building KJ12_00032 is rated P3, Watchlist. A CUSUM alert on 20 May 2025 marked a change in its movement, although its velocity (about 3 mm per year) and its risk score (0.021) are below the high-risk limits.'],
+['Can I trust the speeds?','With care. The satellite record has a gap between December 2021 and May 2025, so I mention it whenever I talk about speed or stability.'],
+['بتتكلم عربي؟','أيوه، بجاوب بالإنجليزي أو بالعربي المصري، والأرقام بتيجي من ملفات المشروع نفسها.']];
+let typing=0;
+const answer=i=>{clearInterval(typing);const a=QA[i][1],e=$('#ans');e.dir='auto';all('#qs button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));if(calm){e.textContent=a;return}let n=0;typing=setInterval(()=>{n+=2;e.textContent=a.slice(0,n);if(n>=a.length)clearInterval(typing)},22)};
+$('#qs').innerHTML=QA.map(q=>`<button class="chip" dir="auto">${q[0]}</button>`).join('');
+all('#qs button').forEach((b,i)=>b.addEventListener('click',()=>answer(i)));$('#ans').textContent=QA[0][1];all('#qs button')[0].setAttribute('aria-pressed',true);
+all('.shots button').forEach(b=>b.addEventListener('click',()=>{const i=b.firstElementChild,z=$('#zoom');z.firstElementChild.src=i.src;z.firstElementChild.alt=i.alt;z.showModal()}));
+$('#zoom').addEventListener('click',()=>$('#zoom').close());
+
+// CCTV SEARCH DEMO
+const C={red:'#d6453d',blue:'#2f7fc1',yellow:'#ffb81c',green:'#3f9a62',white:'#eef3f2',black:'#1d272b'};
+const items=[['person','red','bag','15:02'],['car','white','','15:04'],['person','blue','','15:06'],['person','yellow','bag','15:09'],['person','red','hat','15:12'],['car','red','','15:15'],['person','green','','15:18'],['person','black','bag','15:21']];
+const xs=[70,170,390,500,610,710,935,1050];
+$('#cam').innerHTML='<rect width="1200" height="330" fill="#7d9196"/><path d="M0 0H1200V120H0Z" fill="#a9b9bb"/><path d="M0 262H1200V330H0Z" fill="#5b6d72"/><path d="M0 262H1200" stroke="#dfe6e6" stroke-width="3"/><g fill="#8fa3a7"><path d="M80 20h120v100H80zM300 20h120v100H300zM520 20h120v100H520zM740 20h120v100H740zM960 20h120v100H960z"/></g>'+items.map(([k,c,x,t],i)=>{const f=C[c];
+ const g=k=='car'?`<path d="M0 262v-34q2-10 16-12l24-4 26-28q6-6 16-6h44q12 0 20 10l18 24 16 4q10 3 10 14v32z" fill="${f}"/><path d="M52 212l20-22q4-4 10-4h14v26zM106 186h18q8 0 12 6l14 20h-44z" fill="#294650"/><circle cx="44" cy="262" r="17" fill="#1d272b"/><circle cx="146" cy="262" r="17" fill="#1d272b"/>`
+ :`<path d="M22 212h26l5 68H40l-5-46-5 46H17z" fill="#33454c"/><path d="M12 146q23-16 46 0l4 72H8z" fill="${f}"/><circle cx="35" cy="116" r="19" fill="${['#a86c45','#d9a27a','#8a5636'][i%3]}"/><path d="M16 114q2-22 20-22 18 1 18 20-18-9-38 2z" fill="#2b1d18"/>`+(x=='bag'?'<path d="M58 190q8-22 16 0" stroke="#5b3a1f" stroke-width="4" fill="none"/><rect x="52" y="190" width="30" height="34" rx="3" fill="#7a4d28"/>':x=='hat'?'<path d="M10 104h52v-5H50q-2-18-15-18t-14 18H10z" fill="#0b4a58"/>':'');
+ const w=k=='car'?194:78,y=k=='car'?168:80;
+ return `<g class="obj" transform="translate(${xs[i]} 0)">${g}<g class="bx"><rect x="-6" y="${y-4}" width="${w+10}" height="${290-y}" fill="none" stroke="#ffb81c" stroke-width="4"/><rect x="-8" y="${y-28}" width="62" height="25" fill="#ffb81c"/><text x="1" y="${y-10}">${t}</text></g></g>`}).join('');
+const look=()=>{const w=$('#q').value.toLowerCase(),has=(...a)=>a.some(x=>new RegExp('\\b'+x+'s?\\b').test(w)),cs=Object.keys(C).filter(c=>has(c)),k=has('car','vehicle')?'car':has('person','people','man','woman','jacket','someone','who')?'person':'',x=has('bag','backpack')?'bag':has('hat','cap')?'hat':'';
+ const any=cs.length||k||x,hit=items.map(i=>!!any&&(!cs.length||cs.includes(i[1]))&&(!k||i[0]==k)&&(!x||i[2]==x)),n=hit.filter(Boolean).length;
+ all('.obj').forEach((o,i)=>{o.classList.toggle('yes',hit[i]);o.classList.toggle('no',!!any&&!hit[i])});
+ $('#found').textContent=!any?'Try a colour, a bag, a hat or a car.':n?`${n} ${n==1?'match':'matches'}: seen at ${items.filter((_,i)=>hit[i]).map(i=>i[3]).join(', ')}`:'No matches. Try another colour, or a bag.'};
+$('#find').addEventListener('submit',e=>{e.preventDefault();look()});$('#q').addEventListener('input',look);
+$('#ex').innerHTML=['person with a bag','red car','someone with a hat','blue jacket'].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
+all('#ex button').forEach(b=>b.addEventListener('click',()=>{$('#q').value=b.textContent;look()}));look();
+
+// SKILLS: which project used what
+const names={driver:'Driver Monitor',geosentry:'GeoSentry',cctv:'Smart CCTV Search (planned)',solar:'Solar Tracking',hospital:'Hospital System',asthma:'Asthma Detection',aqua:'Fish Feeder'};
+const used={'Python':'driver geosentry cctv hospital','NumPy':'driver','FastAPI':'cctv','Streamlit':'geosentry','React':'cctv','pytest':'driver','Git and GitHub Actions':'driver','Arduino IDE':'solar aqua','time-series forecasting':'geosentry','OpenCV':'driver cctv','MediaPipe':'driver','facial landmarks':'driver','object detection with YOLOv8':'cctv','multi-object tracking with ByteTrack':'cctv','CLIP':'cctv','RAG':'geosentry','Google Gemini API':'geosentry','function calling':'geosentry','BM25':'geosentry','embeddings':'cctv','FAISS':'cctv','PS-InSAR time series':'geosentry','change-point detection with CUSUM':'geosentry','geospatial visualization':'geosentry','sensors':'solar asthma aqua','motor control':'solar'};
+all('#skills dd').forEach(dd=>{dd.innerHTML=dd.textContent.split(', ').map(x=>used[x]?`<button aria-expanded="false">${x}</button>`:x).join(', ');
+ dd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const open=b.getAttribute('aria-expanded')=='true';all('#skills .used').forEach(u=>u.remove());all('#skills dd button').forEach(x=>x.setAttribute('aria-expanded',false));if(open)return;b.setAttribute('aria-expanded',true);dd.insertAdjacentHTML('beforeend',`<div class="used">${used[b.textContent].split(' ').map(i=>`<a href="#${i}">${names[i]}</a>`).join('')}</div>`)})});
+document.addEventListener('click',e=>{const a=e.target.closest('.tag,.used a');if(!a)return;const t=$(a.getAttribute('href'));t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
 }
 </script>
 </body>
